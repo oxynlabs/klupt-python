@@ -8,7 +8,7 @@
 Official Python client for the Klupt API: Instagram followers and following lists in real newest-first order, plus profiles, posts, reels, stories and search.
 
 - **Newest first:** `position` 1 is the most recent follow, on both followers and following. Every list says its order in `meta["order"]`.
-- **Sync and async:** `Klupt` and `AsyncKlupt`, built on `httpx`. Python 3.9+.
+- **Sync and async:** `Klupt` and `AsyncKlupt`, built on `httpx`. Python 3.10+.
 - **Typed:** `py.typed`, `TypedDict` items, fully annotated methods for every endpoint.
 - **Batteries included:** iterators for pagination, retries with backoff that respect `Retry-After`, timeouts, typed exceptions, and what each call cost in `meta`.
 

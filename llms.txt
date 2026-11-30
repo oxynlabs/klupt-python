@@ -1,6 +1,6 @@
 # klupt (PyPI)
 
-> Official Python client for the Klupt API: Instagram followers and following lists in real newest-first order, plus profiles, posts, reels, stories and search. Sync (`Klupt`) and async (`AsyncKlupt`), httpx, Python 3.9+, fully typed.
+> Official Python client for the Klupt API: Instagram followers and following lists in real newest-first order, plus profiles, posts, reels, stories and search. Sync (`Klupt`) and async (`AsyncKlupt`), httpx, Python 3.10+, fully typed.
 
 Install: `pip install klupt`. Auth: API key in the `KLUPT_API_KEY` environment variable (server-side only). `kd_test_` keys return sample data and are not billed.
 
