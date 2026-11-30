@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "klupt"
+version = "0.1.0"
+description = "Official Python client for the Klupt API: Instagram followers and following lists in real newest-first (chronological) order, plus profiles, posts, reels, stories and search."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Oxynlabs, LLC", email = "api@klupt.io" }]
+keywords = [
+  "klupt",
+  "instagram",
+  "instagram api",
+  "instagram followers api",
+  "instagram following api",
+  "instagram followers",
+  "instagram following",
+  "recently followed",
+  "chronological",
+  "newest first",
+  "instagram scraper",
+  "scraper",
+  "instagram profile api",
+  "instagram reels",
+  "instagram stories",
+  "social media api",
+  "mcp",
+  "httpx",
+  "asyncio",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Framework :: AsyncIO",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = ["httpx>=0.23,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "respx>=0.20", "mypy>=1.8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://api.klupt.io"
+Documentation = "https://api.klupt.io/docs"
+Repository = "https://github.com/oxynlabs/klupt-python"
+Issues = "https://github.com/oxynlabs/klupt-python/issues"
+Changelog = "https://github.com/oxynlabs/klupt-python/blob/main/CHANGELOG.md"
+Pricing = "https://api.klupt.io/pricing"
+"MCP server" = "https://api.klupt.io/docs/mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/klupt"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/klupt", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE", "AGENTS.md", "llms.txt", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/klupt"]

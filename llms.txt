@@ -1,0 +1,30 @@
+# klupt (PyPI)
+
+> Official Python client for the Klupt API: Instagram followers and following lists in real newest-first order, plus profiles, posts, reels, stories and search. Sync (`Klupt`) and async (`AsyncKlupt`), httpx, Python 3.9+, fully typed.
+
+Install: `pip install klupt`. Auth: API key in the `KLUPT_API_KEY` environment variable (server-side only). `kd_test_` keys return sample data and are not billed.
+
+```python
+from klupt import Klupt
+klupt = Klupt()
+page = klupt.following("nasa")  # page.data[0] = most recent follow
+for user in klupt.followers.iterate("nasa", limit=100):
+    print(user["username"])
+```
+
+## Docs
+
+- [README](https://github.com/oxynlabs/klupt-python#readme): install, quickstart, async, pagination, errors, all methods
+- [AGENTS.md](https://github.com/oxynlabs/klupt-python/blob/main/AGENTS.md): rules for coding agents
+- [Klupt API docs](https://api.klupt.io/docs)
+- [OpenAPI 3.1](https://api.klupt.io/openapi.json)
+- [All API docs as one file](https://api.klupt.io/llms-full.txt)
+- [Pricing](https://api.klupt.io/pricing): from $2.00 per 1,000 credits; failed calls and cached answers are not billed
+- [MCP server](https://api.klupt.io/docs/mcp)
+
+## Examples
+
+- [Recent follows of a user](https://github.com/oxynlabs/klupt-python/blob/main/examples/recent_follows.py)
+- [New followers since the last run](https://github.com/oxynlabs/klupt-python/blob/main/examples/new_followers_diff.py)
+- [Export following to CSV](https://github.com/oxynlabs/klupt-python/blob/main/examples/export_following_csv.py)
+- [FastAPI endpoint](https://github.com/oxynlabs/klupt-python/blob/main/examples/fastapi_app.py)
