@@ -4,7 +4,7 @@
 
 Instagram does not share follow dates, so we save the newest followers to a file
 and compare on the next run (run it on a schedule, e.g. hourly with cron).
-Followers come newest first, so the first pages hold every new follower.
+We ask for newest first, so the first pages hold every new follower (3 credits a page).
 """
 
 import json
@@ -18,7 +18,11 @@ snapshot = pathlib.Path(f"{username}-followers.json")
 klupt = Klupt()
 
 # The newest 100 followers (4 pages of 25). Raise the limit for busy accounts.
-latest = [u["username"] for u in klupt.followers.iterate(username, limit=100)]
+latest = []
+for page in klupt.followers.pages(username, strict_order=True, max_pages=4):
+    if page.meta.get("order") != "newest_first":
+        sys.exit("This list did not come back newest first. Nothing saved: run again later.")
+    latest += [u["username"] for u in page.data]
 
 if snapshot.exists():
     known = set(json.loads(snapshot.read_text()))

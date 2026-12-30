@@ -34,7 +34,7 @@ BY = P("by", "Optional[UserBy]", '"username" or "id": say what ``user`` is inste
 STRICT = P(
     "strict_order",
     "Optional[bool]",
-    "True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.",
+    "True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.",
 )
 REELS_SORT = P("sort", "Optional[ReelsSort]", '"recent" (default) or "views".')
 COMMENTS_SORT = P("sort", "Optional[CommentsSort]", '"top" (default) or "newest".')
@@ -143,7 +143,7 @@ LISTS: List[E] = [
         "/users/{user}/followers",
         "user",
         "FollowItem",
-        "Followers, newest first: ``position`` 1 is the most recent follower. Up to 25 a page, 1 credit a page. ``meta['order']`` says ``newest_first`` (or ``unspecified`` on a rare call; pass ``strict_order=True`` to refuse those).",
+        "Followers, up to 25 a page, 1 credit a page. Pass ``strict_order=True`` to ask for newest first (``position`` 1 is the most recent follower): a page that comes back newest first costs 3 credits. ``meta['order']`` says which order it is in.",
         [BY, STRICT],
         key_doc=USER_DOC,
     ),

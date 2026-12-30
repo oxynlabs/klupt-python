@@ -46,7 +46,7 @@ __all__ = ["Klupt", "AsyncKlupt"]
 
 
 class FollowersMethod(SyncListMethod[FollowItem]):
-    """Followers, newest first: ``position`` 1 is the most recent follower. Up to 25 a page, 1 credit a page. ``meta['order']`` says ``newest_first`` (or ``unspecified`` on a rare call; pass ``strict_order=True`` to refuse those).
+    """Followers, up to 25 a page, 1 credit a page. Pass ``strict_order=True`` to ask for newest first (``position`` 1 is the most recent follower): a page that comes back newest first costs 3 credits. ``meta['order']`` says which order it is in.
 
     Call it for one page, or walk every page::
 
@@ -65,12 +65,12 @@ class FollowersMethod(SyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Followers, newest first: ``position`` 1 is the most recent follower. Up to 25 a page, 1 credit a page. ``meta['order']`` says ``newest_first`` (or ``unspecified`` on a rare call; pass ``strict_order=True`` to refuse those).
+        """Followers, up to 25 a page, 1 credit a page. Pass ``strict_order=True`` to ask for newest first (``position`` 1 is the most recent follower): a page that comes back newest first costs 3 credits. ``meta['order']`` says which order it is in.
 
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (billed as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -98,7 +98,7 @@ class FollowersMethod(SyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
@@ -136,7 +136,7 @@ class FollowersMethod(SyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
@@ -176,7 +176,7 @@ class FollowingMethod(SyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (billed as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -204,7 +204,7 @@ class FollowingMethod(SyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
@@ -242,7 +242,7 @@ class FollowingMethod(SyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
@@ -1837,7 +1837,7 @@ class AudioTrendingMethod(SyncListMethod[Audio]):
 
 
 class AsyncFollowersMethod(AsyncListMethod[FollowItem]):
-    """Followers, newest first: ``position`` 1 is the most recent follower. Up to 25 a page, 1 credit a page. ``meta['order']`` says ``newest_first`` (or ``unspecified`` on a rare call; pass ``strict_order=True`` to refuse those).
+    """Followers, up to 25 a page, 1 credit a page. Pass ``strict_order=True`` to ask for newest first (``position`` 1 is the most recent follower): a page that comes back newest first costs 3 credits. ``meta['order']`` says which order it is in.
 
     Call it for one page, or walk every page::
 
@@ -1856,12 +1856,12 @@ class AsyncFollowersMethod(AsyncListMethod[FollowItem]):
         fresh: Optional[bool] = None,
         timeout: Optional[float] = None,
     ) -> Page[FollowItem]:
-        """Followers, newest first: ``position`` 1 is the most recent follower. Up to 25 a page, 1 credit a page. ``meta['order']`` says ``newest_first`` (or ``unspecified`` on a rare call; pass ``strict_order=True`` to refuse those).
+        """Followers, up to 25 a page, 1 credit a page. Pass ``strict_order=True`` to ask for newest first (``position`` 1 is the most recent follower): a page that comes back newest first costs 3 credits. ``meta['order']`` says which order it is in.
 
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (billed as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1889,7 +1889,7 @@ class AsyncFollowersMethod(AsyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
@@ -1927,7 +1927,7 @@ class AsyncFollowersMethod(AsyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
@@ -1967,7 +1967,7 @@ class AsyncFollowingMethod(AsyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page.
             fresh: True skips the cache (billed as a live call).
             timeout: Seconds for this call (default: the client's timeout).
@@ -1995,7 +1995,7 @@ class AsyncFollowingMethod(AsyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
@@ -2033,7 +2033,7 @@ class AsyncFollowingMethod(AsyncListMethod[FollowItem]):
         Args:
             user: Username ("nasa", "@nasa") or numeric user id ("25025320"). Ids are cheaper: a username we have to look up costs 1 extra credit.
             by: "username" or "id": say what ``user`` is instead of guessing from the digits.
-            strict_order: True: raise ``order_unavailable`` (not billed) instead of returning a list that is not newest first.
+            strict_order: True: ask for newest-first order. Never causes an error: check ``meta['order']`` on each page.
             cursor: ``next_cursor`` from the previous page (start point).
             fresh: True skips the cache (billed as a live call).
             limit: Stop after this many items.
