@@ -228,7 +228,9 @@ class _MetaRequired(TypedDict):
     request_id: str
     cached: bool  #: True when the answer came from the cache (cached answers are not billed).
     cache_age_seconds: int
-    credits_charged: float  #: 1 credit (2 for a following page), 0 for a cache hit, sandbox keys and errors.
+    #: 1 credit (2 for a following page, 3 for a followers page asked for and returned newest first),
+    #: 0 for a cache hit, sandbox keys and errors.
+    credits_charged: float
     credits_remaining: float
 
 
